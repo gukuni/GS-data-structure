@@ -116,7 +116,7 @@ void verHistorico(){
         printf("Leitura %d:\n", i + 1);
         printf("  Temperatura: %.1f graus\n", hist_temperatura[i]);
         printf("  Energia: %.1f%%\n", hist_energia[i]);
-        printf("  Comunicacao: %s\n", hist_comunicacao == 1 ? "ATIVA" : "INATIVA");
+        printf("  Comunicacao: %s\n", hist_comunicacao[i] == 1 ? "ATIVA" : "INATIVA");
     }
 }
 int main() {
@@ -132,7 +132,8 @@ int main() {
         printf("1 - Inserir dados\n");
         printf("2 - Visualizar status\n");
         printf("3 - Executar analise\n");
-        printf("4 - Encerrar sistema\n");
+        printf("4 - Ver historico de leituras\n");
+        printf("5 - Encerrar sistema\n");
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
  
@@ -149,14 +150,15 @@ int main() {
             case 4:
                 verHistorico();
                 break;
-            default:
-                printf(VERMELHO "\nOpcao invalida! Tente novamente.\n" RESET);
             case 5:
                 printf(CIANO "\nEncerrando o sistema!\n" RESET);
                 break;
+            default:
+                printf(VERMELHO "\nOpcao invalida! Tente novamente.\n" RESET);
+            
         }
  
-    } while (opcao != 4);
+    } while (opcao != 5);
  
     return 0;
 }
