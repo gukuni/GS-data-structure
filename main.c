@@ -6,9 +6,13 @@
 #define CIANO    "\033[36m"
 #define NEGRITO  "\033[1m"
 #define RESET    "\033[0m"
+#define MAX_HISTORICO 5
 
 
-
+float hist_temperatura[MAX_HISTORICO];
+float hist_energia[MAX_HISTORICO];
+int hist_comunicacao[MAX_HISTORICO];
+int total_leituras = 0;
 float temperatura = 0;
 float energia = 0;
 int comunicacao = 0; 
@@ -16,6 +20,22 @@ int comunicacao = 0;
 
 
 void inserirDados() {
+    if (total_leituras < MAX_HISTORICO) {
+    hist_temperatura[total_leituras] = temperatura;
+    hist_energia[total_leituras]     = energia;
+    hist_comunicacao[total_leituras] = comunicacao;
+    total_leituras++;
+} else {
+    int i;
+    for (i = 0; i < MAX_HISTORICO - 1; i++) {
+        hist_temperatura[i] = hist_temperatura[i + 1];
+        hist_energia[i]     = hist_energia[i + 1];
+        hist_comunicacao[i] = hist_comunicacao[i + 1];
+    }
+    hist_temperatura[MAX_HISTORICO - 1] = temperatura;
+    hist_energia[MAX_HISTORICO - 1]     = energia;
+    hist_comunicacao[MAX_HISTORICO - 1] = comunicacao;
+}
     printf("\n--- INSERIR DADOS DA MISSAO ---\n");
  
     printf("Digite a temperatura da nave: ");
@@ -85,6 +105,20 @@ void executarAnalise() {
     }
 }
  
+void verHistorico(){
+    printf(AMARELO "\n--- HISTORICO DE LEITURAS ---\n" RESET);
+    if (total_leituras == 0) {
+        printf("Nenhuma leitura registrada ainda.\n");
+        return;
+    }
+    int i;
+    for (i = 0; i < total_leituras; i++) {
+        printf("Leitura %d:\n", i + 1);
+        printf("  Temperatura: %.1f graus\n", hist_temperatura[i]);
+        printf("  Energia: %.1f%%\n", hist_energia[i]);
+        printf("  Comunicacao: %s\n", hist_comunicacao == 1 ? "ATIVA" : "INATIVA");
+    }
+}
 int main() {
     int opcao;
  
@@ -113,10 +147,13 @@ int main() {
                 executarAnalise();
                 break;
             case 4:
-                printf(CIANO "\nEncerrando o sistema!\n" RESET);
+                verHistorico();
                 break;
             default:
                 printf(VERMELHO "\nOpcao invalida! Tente novamente.\n" RESET);
+            case 5:
+                printf(CIANO "\nEncerrando o sistema!\n" RESET);
+                break;
         }
  
     } while (opcao != 4);
